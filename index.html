@@ -6,7 +6,7 @@
   <title>SIM-TIMKER — BPS Kabupaten Lombok Barat</title>
   <meta name="description" content="Sistem Informasi Manajemen Tim Kerja, Keanggotaan Lintas Fungsi, dan Dokumen SK BPS Kabupaten Lombok Barat" />
 
-  <!--encegah kedipan tema (Default tetap Mode Terang kecuali user memilih Mode Gelap sebelumnya) -->
+  <!-- Default tetap Mode Terang kecuali user memilih Mode Gelap sebelumnya -->
   <script>
     (function () {
       const savedTheme = localStorage.getItem('bps_timker_theme');
@@ -59,12 +59,10 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <style>
-    /* Haluskan transisi tema terang <-> gelap */
     body, header, nav, section, div, table, tr, td, th, input, select, button {
       transition: background-color 0.2s ease, border-color 0.2s ease, color 0.18s ease;
     }
 
-    /* Ambient Mesh Background */
     .hero-mesh {
       background:
         radial-gradient(at 12% 15%, rgba(0, 147, 221, 0.22) 0px, transparent 52%),
@@ -78,7 +76,6 @@
         radial-gradient(at 70% 85%, rgba(247, 148, 29, 0.10) 0px, transparent 50%);
     }
 
-    /* Card Hover Lift */
     .bento-card {
       transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
     }
@@ -86,7 +83,6 @@
       transform: translateY(-3px);
     }
 
-    /* Modal Entry Animation */
     @keyframes modalPop {
       0% { opacity: 0; transform: scale(0.96) translateY(8px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
@@ -95,13 +91,11 @@
       animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
 
-    /* SweetAlert Dark Mode Adaptation */
     html.dark .swal2-popup {
       background: #0f172a !important;
       color: #f1f5f9 !important;
@@ -150,7 +144,6 @@
 
       <!-- Right Action Controls -->
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- Link Folder Drive SK -->
         <a id="btnDriveFolder" href="https://drive.google.com/drive/folders/1Sf_KBCoPxkYj-o6rThwLWsylzPgZcSq6" target="_blank" rel="noopener noreferrer"
            title="Buka Folder Google Drive SK Tim Kerja"
            class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">
@@ -158,14 +151,12 @@
           <span class="hidden md:inline">Folder SK</span>
         </a>
 
-        <!-- Tombol Sinkronisasi Data -->
         <button onclick="loadData(true)" title="Sinkronkan ulang dari Google Sheets"
                 class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">
           <i id="iconRefresh" class="fa-solid fa-arrows-rotate text-bps-sky"></i>
           <span class="hidden md:inline">Sinkron</span>
         </button>
 
-        <!-- Toggle Mode Terang / Gelap -->
         <button id="themeToggleBtn" onclick="toggleTheme()"
                 title="Ubah Mode Terang / Mode Gelap"
                 aria-label="Toggle Dark Mode"
@@ -173,7 +164,6 @@
           <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
         </button>
 
-        <!-- CTA Tambah Tim Kerja -->
         <button onclick="openTeamFormModal()"
                 class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-bps-blue to-bps-sky hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-sky-500/20">
           <i class="fa-solid fa-plus"></i>
@@ -203,7 +193,6 @@
 
       <!-- 4 BENTO METRIC CARDS -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-        <!-- Card 1 -->
         <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-soft">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Tim Kerja Tampil</span>
@@ -215,7 +204,6 @@
           <div id="statSubTim" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Memuat data...</div>
         </div>
 
-        <!-- Card 2 -->
         <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-soft">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Ketua Tim Unik</span>
@@ -227,7 +215,6 @@
           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Pegawai memimpin tim</div>
         </div>
 
-        <!-- Card 3 -->
         <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-soft">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Alokasi Keanggotaan</span>
@@ -236,10 +223,9 @@
             </div>
           </div>
           <div id="statTotalAnggota" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">—</div>
-          <div id="statSubAnggota" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Rata-rata personel per tim</div>
+          <div id="statSubAnggota" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Pada tim kerja aktif</div>
         </div>
 
-        <!-- Card 4 -->
         <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-soft">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Kelengkapan SK</span>
@@ -265,7 +251,6 @@
 
         <!-- Left Filters -->
         <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 flex-1">
-          <!-- Search Input with Ctrl+K hint -->
           <div class="relative flex-1 min-w-[240px] max-w-md">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
             <input id="searchInput" type="text" oninput="renderCurrentView()"
@@ -288,8 +273,8 @@
             </select>
           </div>
 
-          <!-- Segmented Filter Status (Default: Aktif) -->
-          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/80 self-start sm:self-auto">
+          <!-- Segmented Filter Status -->
+          <div id="statusFilterGroup" class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/80 self-start sm:self-auto">
             <button id="statusBtnActive" onclick="setStatusFilter('ACTIVE')"
                     class="px-3 py-1.5 rounded-lg text-xs font-bold transition">
               Status Aktif
@@ -301,7 +286,7 @@
           </div>
         </div>
 
-        <!-- Right View Switcher (Tabulasi | Grid Kartu | Beban Pegawai) -->
+        <!-- Right View Switcher -->
         <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/80 self-start xl:self-auto">
           <button id="tabBtnTable" onclick="switchView('table')"
                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition">
@@ -383,7 +368,16 @@
     <section id="viewGrid" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></section>
 
     <!-- VIEW 3: MATRIKS BEBAN PEGAWAI -->
-    <section id="viewPegawai" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></section>
+    <section id="viewPegawaiWrapper" class="hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-xs text-slate-700 dark:text-slate-200">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-circle-info text-bps-sky"></i>
+          <span>Menampilkan beban tim kerja <strong>unik</strong> berdasarkan <strong>Nama Tim Kerja &amp; Ketua Tim</strong> yang berstatus <strong>Aktif</strong>.</span>
+        </div>
+        <span class="text-[11px] text-slate-500 dark:text-slate-400">Klik tombol <strong>Edit</strong> pada kartu pegawai untuk pindah tim atau nonaktifkan penugasan (simpan history).</span>
+      </div>
+      <div id="viewPegawai" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
 
   </main>
 
@@ -417,7 +411,6 @@
             <h2 id="detailNamaTim" class="text-xl sm:text-2xl font-extrabold mt-2 leading-snug"></h2>
           </div>
 
-          <!-- Tombol Edit, Delete & Close di Pojok Atas -->
           <div class="flex items-center gap-2 shrink-0">
             <button id="btnEditFromDetail" title="Edit Tim Kerja"
                     class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition">
@@ -442,7 +435,6 @@
 
         <!-- Kartu Ketua Tim & Dokumen SK -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Profil Ketua Tim -->
           <div class="md:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 flex items-center gap-4">
             <div id="detailKetuaAvatar" class="shrink-0"></div>
             <div class="min-w-0 flex-1">
@@ -457,21 +449,31 @@
             </div>
           </div>
 
-          <!-- Dokumen SK -->
           <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between gap-3">
             <div>
               <span class="text-[11px] font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Dokumen Legalitas</span>
               <div id="detailSkContainer" class="mt-2.5"></div>
             </div>
-            <div class="text-[11px] text-slate-400 dark:text-slate-500 flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div id="detailPersonelFooter" class="text-[11px] text-slate-400 dark:text-slate-500 flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
               <span>Total Personel Tim</span>
               <strong id="detailTotalPersonel" class="text-slate-700 dark:text-slate-200 font-extrabold">0 Orang</strong>
             </div>
           </div>
         </div>
 
-        <!-- Panel Anggota Tim Kerja -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5">
+        <!-- Info khusus jika Tim Kerja Berstatus Selain Aktif -->
+        <div id="detailInactiveNotice" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 mx-auto flex items-center justify-center mb-2.5">
+            <i class="fa-solid fa-ban text-lg"></i>
+          </div>
+          <h4 class="text-sm font-extrabold text-slate-800 dark:text-slate-200">Tim Kerja Berstatus Tidak Aktif</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+            Daftar personel tidak ditampilkan karena tim kerja ini sudah berstatus tidak aktif. Hanya informasi Ketua Tim dan status tim yang ditampilkan.
+          </p>
+        </div>
+
+        <!-- Panel Anggota Tim Kerja (Hanya tampil jika Tim Kerja Aktif) -->
+        <div id="detailAnggotaSection" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
             <div>
               <h4 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -480,7 +482,7 @@
                 <span id="detailCountAnggota" class="px-2.5 py-0.5 text-xs rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">0</span>
               </h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Terhubung otomatis dengan foto profil pada sheet Pegawai Aktif berdasarkan NIP
+                Anggota baru otomatis tercatat dengan Jabatan <strong>Anggota</strong> &amp; Status <strong>Aktif</strong>
               </p>
             </div>
             <button onclick="toggleAddMemberBox()"
@@ -500,7 +502,7 @@
               </div>
               <div class="sm:col-span-4">
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Jabatan / Peran</label>
-                <input id="inputNewMemberJabatan" type="text" value="Anggota" placeholder="Anggota / Sekretaris"
+                <input id="inputNewMemberJabatan" type="text" value="Anggota" placeholder="Anggota"
                        class="w-full py-2.5 px-3 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-bps-sky" />
               </div>
               <div class="sm:col-span-2">
@@ -521,7 +523,7 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- MODAL 2: FORM TAMBAH / EDIT TIM KERJA & UPLOAD SK                   -->
+  <!-- MODAL 2: FORM TAMBAH / EDIT TIM KERJA & PILIH ANGGOTA AWAL          -->
   <!-- =================================================================== -->
   <div id="teamFormModal" onclick="handleBackdropClick(event, 'teamFormModal')"
        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-xs p-3 sm:p-5">
@@ -563,11 +565,28 @@
 
         <div>
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Ketua Tim Kerja <span class="text-rose-500">*</span></label>
-          <select id="formKetuaNip" required
+          <select id="formKetuaNip" required onchange="refreshInitialMemberChecklist()"
                   class="w-full py-2.5 px-3.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-bps-sky"></select>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-            Otomatis menautkan Nama Ketua, NIP, NIP BPS, dan Foto dari sheet Pegawai Aktif.
+          <p class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-1">
+            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Ketua Tim otomatis tercatat juga di sheet <strong>Anggota Tim Kerja</strong> dengan Jabatan <strong>Ketua</strong>.
           </p>
+        </div>
+
+        <!-- Pilih Anggota Tim Sekaligus (Tampil saat Tambah Tim Baru) -->
+        <div id="initialMembersWrapper" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">
+              <i class="fa-solid fa-users text-bps-sky mr-1"></i> Pilih Anggota Tim (Opsional)
+            </label>
+            <span id="selectedInitialCount" class="text-[11px] font-bold text-bps-blue dark:text-sky-300">0 dipilih</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">
+            Pegawai yang dicentang otomatis masuk ke sheet <strong>Anggota Tim Kerja</strong> dengan Jabatan <strong>Anggota</strong> &amp; Status <strong>Aktif</strong>.
+          </p>
+          <input id="filterInitialMembersInput" type="text" oninput="filterInitialMemberChecklist()"
+                 placeholder="Ketik nama pegawai untuk memfilter..."
+                 class="w-full py-1.5 px-3 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-bps-sky" />
+          <div id="initialMembersChecklist" class="max-h-40 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-700/50 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1.5"></div>
         </div>
 
         <!-- Upload SK Section -->
@@ -605,21 +624,96 @@
   </div>
 
   <!-- =================================================================== -->
+  <!-- MODAL 3: EDIT BEBAN & MUTASI TIM PEGAWAI (SIMPAN HISTORY)           -->
+  <!-- =================================================================== -->
+  <div id="pegawaiEditModal" onclick="handleBackdropClick(event, 'pegawaiEditModal')"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-xs p-3 sm:p-5">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-modal">
+      <div class="bg-gradient-to-r from-bps-navy via-bps-blue to-bps-sky text-white px-6 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="empEditAvatar"></div>
+          <div class="min-w-0">
+            <h3 id="empEditNama" class="text-base sm:text-lg font-extrabold truncate">Kelola Keanggotaan Pegawai</h3>
+            <div id="empEditNip" class="text-xs font-mono text-sky-100/90"></div>
+          </div>
+        </div>
+        <button onclick="closePegawaiEditModal()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1 bg-slate-50/70 dark:bg-slate-950/50">
+        <!-- Tambah Pegawai ke Tim Aktif Baru -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-bps-blue dark:text-sky-400">
+              <i class="fa-solid fa-plus-circle mr-1"></i> Tambahkan ke Tim Kerja Aktif
+            </h4>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+            <div class="sm:col-span-7">
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">Pilih Tim Kerja Aktif</label>
+              <select id="empAddTeamSelect"
+                      class="w-full py-2 px-3 text-xs sm:text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-bps-sky"></select>
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">Jabatan</label>
+              <input id="empAddRoleInput" type="text" value="Anggota"
+                     class="w-full py-2 px-3 text-xs sm:text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-bps-sky" />
+            </div>
+            <div class="sm:col-span-2">
+              <button id="btnEmpAddTeam" onclick="submitEmpAddToTeam()"
+                      class="w-full py-2 px-3 rounded-xl bg-bps-blue hover:bg-bps-sky text-white text-xs font-bold transition">
+                Tambah
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daftar Tim Kerja Aktif yang Diikuti Pegawai -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">Tim Kerja Aktif Saat Ini</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Gunakan <strong>Pindah Tim</strong> atau <strong>Nonaktifkan</strong> agar riwayat lama tetap tersimpan di Sheet.</p>
+            </div>
+            <button id="btnMutasiPegawai" onclick="confirmNonaktifkanSemuaTim()"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 text-[11px] font-bold transition self-start sm:self-auto">
+              <i class="fa-solid fa-person-walking-arrow-right"></i>
+              <span>Nonaktifkan Semua (Pindah/Mutasi)</span>
+            </button>
+          </div>
+
+          <div id="empActiveTeamsList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Riwayat (History) Tim Kerja Non-Aktif Pegawai Ini -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 space-y-2.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>History Keanggotaan Non-Aktif</span>
+          </h4>
+          <div id="empHistoryTeamsList" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
   <!-- APPLICATION SCRIPT (REST FETCH ARCHITECTURE FOR GITHUB PAGES)       -->
   <!-- =================================================================== -->
   <script>
-    /**
-     * URL Web App Google Apps Script Anda
-     */
     const API_URL = 'https://script.google.com/macros/s/AKfycbw0TgtdjZ_xWAGzVTCIodX-04Gnmbh8cAY_i7y9OU-HcUkLrZZDdsj7nanmhVqZbWJlVQ/exec';
 
     const STATE = {
       teams: [],
       pegawaiList: [],
+      riwayatByNip: {},
       years: [],
-      statusFilter: 'ACTIVE', // Default awal: hanya tampilkan Status Aktif
-      currentView: 'table',   // 'table' | 'grid' | 'pegawai'
+      statusFilter: 'ACTIVE',
+      currentView: 'table',
       selectedTeam: null,
+      selectedPegawaiNip: null,
       initialYearSelected: false
     };
 
@@ -632,7 +726,6 @@
       updateViewTabStyles();
       loadData(false);
 
-      // Shortcut Ctrl+K atau '/' untuk langsung fokus ke kotak pencarian, Esc untuk tutup modal
       document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
@@ -640,6 +733,7 @@
         } else if (e.key === 'Escape') {
           closeDetailModal();
           closeTeamFormModal();
+          closePegawaiEditModal();
         }
       });
     });
@@ -657,15 +751,13 @@
     function syncThemeIcon() {
       const isDark = document.documentElement.classList.contains('dark');
       const icon = document.getElementById('themeIcon');
-      if (isDark) {
-        icon.className = 'fa-solid fa-sun text-amber-300 text-sm';
-      } else {
-        icon.className = 'fa-solid fa-moon text-slate-700 text-sm';
-      }
+      icon.className = isDark
+        ? 'fa-solid fa-sun text-amber-300 text-sm'
+        : 'fa-solid fa-moon text-slate-700 text-sm';
     }
 
     /* -------------------------------------------------------------------
-     * REST API CLIENT (CORS-SAFE FETCH KE GOOGLE APPS SCRIPT)
+     * REST API CLIENT
      * ------------------------------------------------------------------- */
     async function apiGet(action = 'getAppData') {
       const url = `${API_URL}?action=${encodeURIComponent(action)}&_t=${Date.now()}`;
@@ -675,7 +767,6 @@
     }
 
     async function apiPost(action, payload = {}) {
-      // Menggunakan text/plain;charset=utf-8 agar browser tidak mengirim OPTIONS preflight yang ditolak GAS
       const res = await fetch(API_URL, {
         method: 'POST',
         redirect: 'follow',
@@ -704,6 +795,7 @@
 
         STATE.teams = res.teams || [];
         STATE.pegawaiList = res.pegawaiList || [];
+        STATE.riwayatByNip = res.riwayatByNip || {};
         STATE.years = res.years || [];
 
         if (res.skFolderUrl) {
@@ -717,11 +809,14 @@
         populatePegawaiDropdowns();
         renderCurrentView();
 
-        // Segarkan isi modal detail apabila sedang terbuka
         if (STATE.selectedTeam) {
           const updated = STATE.teams.find(t => t.idTimKerja === STATE.selectedTeam.idTimKerja);
           if (updated) openTeamDetail(updated.idTimKerja);
           else closeDetailModal();
+        }
+
+        if (STATE.selectedPegawaiNip) {
+          openPegawaiEditModal(STATE.selectedPegawaiNip);
         }
 
         if (isManualRefresh) {
@@ -735,7 +830,7 @@
           icon: 'error',
           title: 'Koneksi ke Google Apps Script Gagal',
           html: `<div class="text-xs text-left leading-relaxed">
-                   <p class="mb-2">Pastikan Anda sudah memperbarui <strong>Code.gs</strong> versi REST API dan melakukan <strong>Deploy &rarr; Kelola Deployment &rarr; Edit &rarr; Versi Baru</strong> dengan akses <em>Anyone (Siapa saja)</em>.</p>
+                   <p class="mb-2">Pastikan Anda sudah memperbarui <strong>Code.gs</strong> dan melakukan <strong>Deploy &rarr; Kelola Deployment &rarr; Edit &rarr; Versi Baru</strong>.</p>
                    <code class="block p-2 rounded bg-slate-100 dark:bg-slate-800 text-rose-500">${escapeHtml(err.message)}</code>
                  </div>`
         });
@@ -749,7 +844,7 @@
       toast: true,
       position: 'top-end',
       showConfirmButton: false,
-      timer: 2200,
+      timer: 2300,
       timerProgressBar: true
     });
 
@@ -783,6 +878,60 @@
 
       document.getElementById('formKetuaNip').innerHTML = optionsHtml;
       document.getElementById('selectNewMemberNip').innerHTML = optionsHtml;
+      renderInitialMemberChecklist();
+    }
+
+    function renderInitialMemberChecklist() {
+      const ketuaVal = cleanNipJs(document.getElementById('formKetuaNip').value);
+      const box = document.getElementById('initialMembersChecklist');
+      if (!box) return;
+
+      box.innerHTML = STATE.pegawaiList.map(p => {
+        const pNip = p.nip || p.nipBps;
+        const isKetua = ketuaVal && cleanNipJs(pNip) === ketuaVal;
+        return `
+          <label data-emp-name="${escapeHtml(p.nama.toLowerCase())}"
+                 class="initial-member-item flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer ${isKetua ? 'opacity-45 pointer-events-none' : ''}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <input type="checkbox" value="${escapeHtml(pNip)}" onchange="updateInitialMemberCount()"
+                     ${isKetua ? 'disabled' : ''}
+                     class="initial-member-cb w-4 h-4 accent-bps-blue rounded" />
+              <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">${escapeHtml(p.nama)}</span>
+            </div>
+            <span class="text-[10px] font-mono text-slate-400 shrink-0">${isKetua ? 'Ketua Tim' : escapeHtml(pNip)}</span>
+          </label>`;
+      }).join('');
+      updateInitialMemberCount();
+    }
+
+    function refreshInitialMemberChecklist() {
+      const checkedValues = new Set(
+        Array.from(document.querySelectorAll('.initial-member-cb:checked')).map(cb => cb.value)
+      );
+      const ketuaVal = cleanNipJs(document.getElementById('formKetuaNip').value);
+      renderInitialMemberChecklist();
+
+      document.querySelectorAll('.initial-member-cb').forEach(cb => {
+        if (checkedValues.has(cb.value) && cleanNipJs(cb.value) !== ketuaVal) {
+          cb.checked = true;
+        }
+      });
+      filterInitialMemberChecklist();
+      updateInitialMemberCount();
+    }
+
+    function filterInitialMemberChecklist() {
+      const q = (document.getElementById('filterInitialMembersInput').value || '').trim().toLowerCase();
+      document.querySelectorAll('.initial-member-item').forEach(el => {
+        const name = el.getAttribute('data-emp-name') || '';
+        el.classList.toggle('hidden', Boolean(q && !name.includes(q)));
+      });
+    }
+
+    function updateInitialMemberCount() {
+      const count = document.querySelectorAll('.initial-member-cb:checked').length;
+      const badge = document.getElementById('selectedInitialCount');
+      if (badge) badge.textContent = `${count} dipilih`;
     }
 
     function setStatusFilter(mode) {
@@ -832,7 +981,8 @@
             t.nip.toLowerCase().includes(q) ||
             t.nipBps.toLowerCase().includes(q);
 
-          const matchMember = t.anggotaAktif.some(m =>
+          // Hanya cari di daftar anggota apabila tim tersebut Aktif
+          const matchMember = t.isActive && t.anggotaAktif.some(m =>
             m.nama.toLowerCase().includes(q) ||
             m.nip.toLowerCase().includes(q) ||
             m.jabatan.toLowerCase().includes(q)
@@ -844,8 +994,43 @@
       });
     }
 
+    /**
+     * PENYESUAIAN KHUSUS BEBAN PEGAWAI:
+     * Ambil daftar Tim Kerja yang berstatus AKTIF saja, sesuai Tahun terpilih,
+     * dan UNIK berdasarkan kombinasi Nama Tim Kerja + Nama Ketua Tim.
+     */
+    function getUniqueActiveTeamsForWorkload() {
+      const yearVal = document.getElementById('yearFilter').value;
+      const uniqueMap = new Map();
+
+      STATE.teams.forEach(t => {
+        if (!t.isActive) return; // Wajib hanya yang Status = Aktif
+        if (yearVal !== 'ALL' && t.tahun !== yearVal) return;
+
+        // Kunci unik berdasarkan Nama Tim Kerja + Nama Ketua Tim
+        const uniqueKey = `${t.timKerja.trim().toLowerCase()}||${t.ketuaTim.trim().toLowerCase()}`;
+        if (!uniqueMap.has(uniqueKey)) {
+          uniqueMap.set(uniqueKey, t);
+        } else {
+          // Jika memilih Semua Tahun dan ada nama tim + ketua yang sama lintas tahun, gabungkan anggotanya secara unik per NIP
+          const existing = uniqueMap.get(uniqueKey);
+          const seenNips = new Set(existing.anggotaAktif.map(m => m.cleanNip));
+          const mergedMembers = existing.anggotaAktif.slice();
+          t.anggotaAktif.forEach(m => {
+            if (m.cleanNip && !seenNips.has(m.cleanNip)) {
+              seenNips.add(m.cleanNip);
+              mergedMembers.push(m);
+            }
+          });
+          uniqueMap.set(uniqueKey, Object.assign({}, existing, { anggotaAktif: mergedMembers }));
+        }
+      });
+
+      return Array.from(uniqueMap.values());
+    }
+
     /* -------------------------------------------------------------------
-     * AVATAR RENDERER (DRIVE PHOTO + DEFAULT ICON FALLBACK)
+     * AVATAR RENDERER
      * ------------------------------------------------------------------- */
     function renderAvatarHtml(photoUrl, name, sizeClass = 'w-10 h-10', iconSize = 'text-sm') {
       const safeName = escapeHtml(name || 'Pegawai');
@@ -901,16 +1086,16 @@
 
       const viewTable = document.getElementById('viewTable');
       const viewGrid = document.getElementById('viewGrid');
-      const viewPegawai = document.getElementById('viewPegawai');
+      const viewPegawaiWrapper = document.getElementById('viewPegawaiWrapper');
       const emptyState = document.getElementById('emptyState');
 
       viewTable.classList.add('hidden');
       viewGrid.classList.add('hidden');
-      viewPegawai.classList.add('hidden');
+      viewPegawaiWrapper.classList.add('hidden');
       emptyState.classList.add('hidden');
 
       if (STATE.currentView === 'pegawai') {
-        renderPegawaiMatrixView(filtered);
+        renderPegawaiMatrixView();
         return;
       }
 
@@ -933,17 +1118,21 @@
       const ketuaSet = new Set();
       let totalAnggota = 0;
       let totalWithSk = 0;
+      let activeTeamsCount = 0;
 
       filtered.forEach(t => {
         if (t.cleanKetuaNip) ketuaSet.add(t.cleanKetuaNip);
         else if (t.ketuaTim && t.ketuaTim !== '-') ketuaSet.add(t.ketuaTim);
 
-        totalAnggota += t.anggotaAktif.length;
+        if (t.isActive) {
+          activeTeamsCount++;
+          totalAnggota += t.anggotaAktif.length;
+        }
         if (t.skUrl) totalWithSk++;
       });
 
-      const avgPersonel = filtered.length > 0
-        ? ((totalAnggota + filtered.length) / filtered.length).toFixed(1)
+      const avgPersonel = activeTeamsCount > 0
+        ? ((totalAnggota + activeTeamsCount) / activeTeamsCount).toFixed(1)
         : 0;
       const pctSk = filtered.length > 0 ? Math.round((totalWithSk / filtered.length) * 100) : 0;
 
@@ -952,26 +1141,43 @@
         yearVal === 'ALL' ? 'Lintas tahun anggaran' : `Tahun Anggaran ${yearVal}`;
       document.getElementById('statTotalKetua').textContent = ketuaSet.size;
       document.getElementById('statTotalAnggota').textContent = totalAnggota;
-      document.getElementById('statSubAnggota').textContent = `Rata-rata ~${avgPersonel} personel/tim`;
+      document.getElementById('statSubAnggota').textContent =
+        activeTeamsCount > 0 ? `Rata-rata ~${avgPersonel} personel/tim aktif` : 'Tidak ada tim aktif';
       document.getElementById('statTotalSk').textContent = `${totalWithSk}/${filtered.length} (${pctSk}%)`;
       document.getElementById('statSkBar').style.width = `${pctSk}%`;
     }
 
     /**
-     * RENDER 1: TABULASI EKSEKUTIF (DENGAN TOMBOL DETAIL, EDIT & DELETE)
+     * RENDER 1: TABULASI (TIM NON-AKTIF HANYA TAMPILKAN KETUA TIM & STATUS TIDAK AKTIF, TANPA LIST PERSONEL)
      */
     function renderTableView(teams) {
       const tbody = document.getElementById('tableBody');
       tbody.innerHTML = teams.map((t, idx) => {
-        const preview = t.anggotaAktif.slice(0, 4);
-        const extra = t.anggotaAktif.length - preview.length;
+        let memberColumnHtml = '';
+        let subTitlePersonel = '';
 
-        const memberStack = preview.length > 0
-          ? `<div class="flex items-center -space-x-2.5">
-               ${preview.map(m => renderAvatarHtml(m.photoUrl, m.nama, 'w-8 h-8', 'text-xs')).join('')}
-               ${extra > 0 ? `<span class="w-8 h-8 rounded-full bg-sky-100 dark:bg-sky-900/70 border-2 border-white dark:border-slate-800 text-[10px] font-extrabold text-bps-blue dark:text-sky-300 flex items-center justify-center z-10">+${extra}</span>` : ''}
-             </div>`
-          : `<span class="text-xs text-slate-400 dark:text-slate-500 italic">Belum ada anggota</span>`;
+        if (!t.isActive) {
+          // PENYESUAIAN: Tim selain Aktif tidak menampilkan list personel sama sekali
+          memberColumnHtml = `<span class="text-xs text-slate-400 dark:text-slate-600">—</span>`;
+          subTitlePersonel = `<div class="text-[11px] text-slate-400 mt-0.5 italic">Tim tidak aktif</div>`;
+        } else {
+          const preview = t.anggotaAktif.slice(0, 4);
+          const extra = t.anggotaAktif.length - preview.length;
+          subTitlePersonel = `<div class="text-[11px] text-slate-400 mt-0.5">${t.totalPersonel} personel aktif</div>`;
+
+          const stack = preview.length > 0
+            ? `<div class="flex items-center -space-x-2.5">
+                 ${preview.map(m => renderAvatarHtml(m.photoUrl, m.nama, 'w-8 h-8', 'text-xs')).join('')}
+                 ${extra > 0 ? `<span class="w-8 h-8 rounded-full bg-sky-100 dark:bg-sky-900/70 border-2 border-white dark:border-slate-800 text-[10px] font-extrabold text-bps-blue dark:text-sky-300 flex items-center justify-center z-10">+${extra}</span>` : ''}
+               </div>`
+            : `<span class="text-xs text-slate-400 dark:text-slate-500 italic">Belum ada anggota</span>`;
+
+          memberColumnHtml = `
+            <div class="flex items-center gap-2.5">
+              ${stack}
+              ${t.anggotaAktif.length > 0 ? `<span class="text-xs font-semibold text-slate-600 dark:text-slate-300">${t.anggotaAktif.length}</span>` : ''}
+            </div>`;
+        }
 
         const skBadge = t.skUrl
           ? `<a href="${escapeHtml(t.skUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
@@ -984,20 +1190,20 @@
           ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Aktif
              </span>`
-          : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">
-               Non-Aktif
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+               <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>${escapeHtml(t.status || 'Tidak Aktif')}
              </span>`;
 
         return `
           <tr onclick="openTeamDetail('${escapeJs(t.idTimKerja)}')"
-              class="hover:bg-sky-50/60 dark:hover:bg-slate-800/60 cursor-pointer group">
+              class="hover:bg-sky-50/60 dark:hover:bg-slate-800/60 cursor-pointer group ${!t.isActive ? 'opacity-75' : ''}">
             <td class="py-3.5 px-4 text-center text-xs font-bold text-slate-400">${idx + 1}</td>
             <td class="py-3.5 px-4">
               <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-extrabold">${escapeHtml(t.tahun)}</span>
             </td>
             <td class="py-3.5 px-4">
               <div class="font-bold text-slate-900 dark:text-white group-hover:text-bps-blue dark:group-hover:text-sky-400 transition">${escapeHtml(t.timKerja)}</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">${t.totalPersonel} personel</div>
+              ${subTitlePersonel}
             </td>
             <td class="py-3.5 px-4">
               <div class="flex items-center gap-3">
@@ -1008,17 +1214,12 @@
                 </div>
               </div>
             </td>
-            <td class="py-3.5 px-4">
-              <div class="flex items-center gap-2.5">
-                ${memberStack}
-                ${t.anggotaAktif.length > 0 ? `<span class="text-xs font-semibold text-slate-600 dark:text-slate-300">${t.anggotaAktif.length}</span>` : ''}
-              </div>
-            </td>
+            <td class="py-3.5 px-4">${memberColumnHtml}</td>
             <td class="py-3.5 px-4 text-center">${skBadge}</td>
             <td class="py-3.5 px-4 text-center">${statusBadge}</td>
             <td class="py-3.5 px-4 text-right" onclick="event.stopPropagation()">
               <div class="inline-flex items-center justify-end gap-1">
-                <button onclick="openTeamDetail('${escapeJs(t.idTimKerja)}')" title="Lihat Anggota"
+                <button onclick="openTeamDetail('${escapeJs(t.idTimKerja)}')" title="Lihat Detail"
                         class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-bps-blue hover:text-white dark:hover:bg-bps-sky text-slate-600 dark:text-slate-300 flex items-center justify-center transition">
                   <i class="fa-solid fa-eye text-xs"></i>
                 </button>
@@ -1037,7 +1238,7 @@
     }
 
     /**
-     * RENDER 2: BENTO GRID KARTU (DENGAN AKSI CEPAT EDIT & DELETE)
+     * RENDER 2: BENTO GRID KARTU (TIM NON-AKTIF HANYA TAMPILKAN KETUA & STATUS TIDAK AKTIF)
      */
     function renderGridView(teams) {
       const container = document.getElementById('viewGrid');
@@ -1045,22 +1246,32 @@
         const preview = t.anggotaAktif.slice(0, 5);
         const extra = t.anggotaAktif.length - preview.length;
 
+        const footerContent = !t.isActive
+          ? `<span class="text-xs font-semibold text-slate-400 dark:text-slate-500 italic">Status: ${escapeHtml(t.status || 'Tidak Aktif')}</span>`
+          : (preview.length > 0
+              ? `<div class="flex items-center gap-2">
+                   <div class="flex -space-x-2">
+                     ${preview.map(m => renderAvatarHtml(m.photoUrl, m.nama, 'w-7 h-7', 'text-[10px]')).join('')}
+                     ${extra > 0 ? `<span class="w-7 h-7 rounded-full bg-sky-100 dark:bg-sky-900 border-2 border-white dark:border-slate-800 text-[10px] font-extrabold text-bps-blue dark:text-sky-300 flex items-center justify-center z-10">+${extra}</span>` : ''}
+                   </div>
+                   <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">${t.anggotaAktif.length} Anggota</span>
+                 </div>`
+              : `<span class="text-xs text-slate-400 dark:text-slate-500 italic">Klik untuk tambah anggota</span>`);
+
         return `
           <div onclick="openTeamDetail('${escapeJs(t.idTimKerja)}')"
-               class="bento-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-bps-sky/50 dark:hover:border-sky-500/50 p-5 shadow-soft cursor-pointer flex flex-col justify-between group">
+               class="bento-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-bps-sky/50 dark:hover:border-sky-500/50 p-5 shadow-soft cursor-pointer flex flex-col justify-between group ${!t.isActive ? 'opacity-80' : ''}">
             <div>
-              <!-- Card Top Bar -->
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
                   <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 text-bps-blue dark:text-sky-300 border border-sky-500/20 text-xs font-extrabold">
                     ${escapeHtml(t.tahun)}
                   </span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${t.isActive ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${t.isActive ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20' : 'bg-slate-200/70 dark:bg-slate-800 text-slate-500'}">
                     ${escapeHtml(t.status)}
                   </span>
                 </div>
 
-                <!-- Action Buttons (SK, Edit, Delete) -->
                 <div class="flex items-center gap-1" onclick="event.stopPropagation()">
                   ${t.skUrl ? `
                     <a href="${escapeHtml(t.skUrl)}" target="_blank" rel="noopener noreferrer" title="Buka SK Tim Kerja"
@@ -1078,12 +1289,10 @@
                 </div>
               </div>
 
-              <!-- Nama Tim -->
               <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-bps-blue dark:group-hover:text-sky-400 mt-3.5 line-clamp-2 leading-snug transition">
                 ${escapeHtml(t.timKerja)}
               </h3>
 
-              <!-- Ketua Tim Box -->
               <div class="mt-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center gap-3">
                 ${renderAvatarHtml(t.ketuaPhotoUrl, t.ketuaTim, 'w-11 h-11', 'text-base')}
                 <div class="min-w-0 flex-1">
@@ -1096,17 +1305,8 @@
               </div>
             </div>
 
-            <!-- Footer Anggota -->
             <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                ${preview.length > 0 ? `
-                  <div class="flex -space-x-2">
-                    ${preview.map(m => renderAvatarHtml(m.photoUrl, m.nama, 'w-7 h-7', 'text-[10px]')).join('')}
-                    ${extra > 0 ? `<span class="w-7 h-7 rounded-full bg-sky-100 dark:bg-sky-900 border-2 border-white dark:border-slate-800 text-[10px] font-extrabold text-bps-blue dark:text-sky-300 flex items-center justify-center z-10">+${extra}</span>` : ''}
-                  </div>
-                  <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">${t.anggotaAktif.length} Anggota</span>
-                ` : `<span class="text-xs text-slate-400 dark:text-slate-500 italic">Klik untuk tambah anggota</span>`}
-              </div>
+              ${footerContent}
               <span class="text-xs font-bold text-bps-blue dark:text-sky-400 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                 <span>Detail</span>
                 <i class="fa-solid fa-arrow-right text-[10px]"></i>
@@ -1118,17 +1318,22 @@
 
     /**
      * RENDER 3: MATRIKS BEBAN TIM PEGAWAI
+     * - Hanya mengambil Tim Kerja Unik (Nama Tim + Ketua Tim) yang Statusnya AKTIF
+     * - Dilengkapi tombol Edit Keanggotaan & Mutasi (menjaga history)
      */
-    function renderPegawaiMatrixView(filteredTeams) {
+    function renderPegawaiMatrixView() {
+      const wrapper = document.getElementById('viewPegawaiWrapper');
       const container = document.getElementById('viewPegawai');
       const emptyState = document.getElementById('emptyState');
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const uniqueActiveTeams = getUniqueActiveTeamsForWorkload();
 
       const empStats = STATE.pegawaiList.map(p => {
         const asKetua = [];
         const asAnggota = [];
 
-        filteredTeams.forEach(t => {
+        uniqueActiveTeams.forEach(t => {
           if (p.cleanNip && t.cleanKetuaNip === p.cleanNip) {
             asKetua.push(t);
           } else if (t.anggotaAktif.some(m => p.cleanNip && m.cleanNip === p.cleanNip)) {
@@ -1136,10 +1341,13 @@
           }
         });
 
+        const historyRecords = (STATE.riwayatByNip[p.cleanNip] || []).filter(r => !r.isActive);
+
         return {
           pegawai: p,
           asKetua,
           asAnggota,
+          historyCount: historyRecords.length,
           totalTim: asKetua.length + asAnggota.length
         };
       }).filter(item => {
@@ -1159,11 +1367,14 @@
         return;
       }
 
-      container.classList.remove('hidden');
+      wrapper.classList.remove('hidden');
       container.innerHTML = empStats.map(item => {
         const p = item.pegawai;
+        const pNipKey = p.nip || p.nipBps;
+
         const chipsKetua = item.asKetua.map(t =>
           `<button onclick="openTeamDetail('${escapeJs(t.idTimKerja)}')"
+                   title="Ketua Tim: ${escapeHtml(t.ketuaTim)}"
                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/25 text-[11px] font-bold transition text-left">
              <i class="fa-solid fa-crown text-amber-500 text-[10px]"></i>
              <span>${escapeHtml(t.timKerja)}</span>
@@ -1172,6 +1383,7 @@
 
         const chipsAnggota = item.asAnggota.map(t =>
           `<button onclick="openTeamDetail('${escapeJs(t.idTimKerja)}')"
+                   title="Ketua Tim: ${escapeHtml(t.ketuaTim)}"
                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-sky-500/15 hover:text-bps-blue dark:hover:text-sky-300 text-slate-700 dark:text-slate-300 text-[11px] font-semibold transition text-left">
              <span>${escapeHtml(t.timKerja)}</span>
            </button>`
@@ -1180,26 +1392,355 @@
         return `
           <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 shadow-soft flex flex-col justify-between">
             <div>
-              <div class="flex items-center gap-3.5">
-                ${renderAvatarHtml(p.photoUrl, p.nama, 'w-13 h-13', 'text-lg')}
-                <div class="min-w-0 flex-1">
-                  <h4 class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(p.nama)}</h4>
-                  <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">NIP: ${escapeHtml(p.nip || p.nipBps || '-')}</div>
-                  <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-                    <span class="px-2 py-0.5 rounded-md bg-sky-500/10 text-bps-blue dark:text-sky-300 text-[11px] font-extrabold">
-                      ${item.totalTim} Tim Kerja
-                    </span>
-                    ${item.asKetua.length > 0 ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300 text-[11px] font-bold">${item.asKetua.length} Ketua</span>` : ''}
-                    ${item.asAnggota.length > 0 ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">${item.asAnggota.length} Anggota</span>` : ''}
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  ${renderAvatarHtml(p.photoUrl, p.nama, 'w-13 h-13', 'text-lg')}
+                  <div class="min-w-0 flex-1">
+                    <h4 class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(p.nama)}</h4>
+                    <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">NIP: ${escapeHtml(pNipKey || '-')}</div>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                      <span class="px-2 py-0.5 rounded-md bg-sky-500/10 text-bps-blue dark:text-sky-300 text-[11px] font-extrabold">
+                        ${item.totalTim} Tim Aktif
+                      </span>
+                      ${item.asKetua.length > 0 ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300 text-[11px] font-bold">${item.asKetua.length} Ketua</span>` : ''}
+                      ${item.asAnggota.length > 0 ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">${item.asAnggota.length} Anggota</span>` : ''}
+                      ${item.historyCount > 0 ? `<span class="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-300 text-[10px] font-bold" title="Riwayat tim terdahulu">${item.historyCount} History</span>` : ''}
+                    </div>
                   </div>
                 </div>
+
+                <!-- Tombol Edit Keanggotaan Pegawai -->
+                <button onclick="openPegawaiEditModal('${escapeJs(pNipKey)}')"
+                        title="Edit Tim / Mutasi Pegawai"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-bps-blue hover:text-white dark:hover:bg-bps-sky text-slate-600 dark:text-slate-300 text-[11px] font-bold transition shrink-0">
+                  <i class="fa-solid fa-user-pen text-[11px]"></i>
+                  <span>Edit</span>
+                </button>
               </div>
+
               <div class="mt-3.5 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
-                ${(chipsKetua || chipsAnggota) ? (chipsKetua + chipsAnggota) : `<span class="text-xs text-slate-400 dark:text-slate-500 italic">Tidak ada tim pada filter tahun ini</span>`}
+                ${(chipsKetua || chipsAnggota) ? (chipsKetua + chipsAnggota) : `<span class="text-xs text-slate-400 dark:text-slate-500 italic">Tidak ada tim aktif pada filter tahun ini</span>`}
               </div>
             </div>
           </div>`;
       }).join('');
+    }
+
+    /* -------------------------------------------------------------------
+     * MODAL 3: KELOLA BEBAN & MUTASI PEGAWAI (DENGAN PELESTARIAN HISTORY)
+     * ------------------------------------------------------------------- */
+    function openPegawaiEditModal(rawNip) {
+      const targetClean = cleanNipJs(rawNip);
+      const emp = STATE.pegawaiList.find(p => p.cleanNip === targetClean);
+      if (!emp) return;
+
+      STATE.selectedPegawaiNip = emp.nip || emp.nipBps;
+
+      document.getElementById('empEditAvatar').innerHTML =
+        renderAvatarHtml(emp.photoUrl, emp.nama, 'w-11 h-11', 'text-base');
+      document.getElementById('empEditNama').textContent = emp.nama;
+      document.getElementById('empEditNip').textContent = `NIP: ${emp.nip || emp.nipBps || '-'}`;
+
+      const yearVal = document.getElementById('yearFilter').value;
+
+      // Daftar semua tim aktif pada tahun terpilih (atau semua tahun) untuk dropdown Tambah / Pindah Tim
+      const candidateActiveTeams = STATE.teams.filter(t =>
+        t.isActive && (yearVal === 'ALL' || t.tahun === yearVal)
+      );
+
+      // Tim aktif di mana pegawai ini sudah bergabung (sebagai Ketua maupun Anggota)
+      const currentActiveMemberships = [];
+      candidateActiveTeams.forEach(t => {
+        if (t.cleanKetuaNip === emp.cleanNip) {
+          currentActiveMemberships.push({ team: t, role: 'Ketua', isKetuaUtama: true });
+        } else {
+          const mObj = t.anggotaAktif.find(m => m.cleanNip === emp.cleanNip);
+          if (mObj) {
+            currentActiveMemberships.push({ team: t, role: mObj.jabatan || 'Anggota', isKetuaUtama: false, rowNumber: mObj.rowNumber });
+          }
+        }
+      });
+
+      // Isi dropdown tambah ke tim aktif yang belum diikuti
+      const joinedIds = new Set(currentActiveMemberships.map(x => x.team.idTimKerja));
+      const availableToJoin = candidateActiveTeams.filter(t => !joinedIds.has(t.idTimKerja));
+
+      const addSelect = document.getElementById('empAddTeamSelect');
+      if (availableToJoin.length === 0) {
+        addSelect.innerHTML = `<option value="">-- Sudah tergabung di semua tim aktif --</option>`;
+      } else {
+        addSelect.innerHTML = `<option value="">-- Pilih Tim Kerja Aktif --</option>` +
+          availableToJoin.map(t =>
+            `<option value="${escapeHtml(t.idTimKerja)}">[${escapeHtml(t.tahun)}] ${escapeHtml(t.timKerja)} (Ketua: ${escapeHtml(t.ketuaTim)})</option>`
+          ).join('');
+      }
+
+      // Render daftar tim aktif yang sedang diikuti
+      const activeBox = document.getElementById('empActiveTeamsList');
+      if (currentActiveMemberships.length === 0) {
+        activeBox.innerHTML = `
+          <div class="py-5 text-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
+            Pegawai ini belum memiliki penugasan tim kerja aktif pada filter tahun ini.
+          </div>`;
+      } else {
+        activeBox.innerHTML = currentActiveMemberships.map(item => {
+          const t = item.team;
+          if (item.isKetuaUtama) {
+            return `
+              <div class="p-3 rounded-xl border border-amber-500/25 bg-amber-500/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-extrabold uppercase">
+                      <i class="fa-solid fa-crown mr-1"></i>Ketua Tim
+                    </span>
+                    <span class="text-[11px] font-bold text-slate-400">${escapeHtml(t.tahun)}</span>
+                  </div>
+                  <div class="text-sm font-bold text-slate-900 dark:text-white mt-1">${escapeHtml(t.timKerja)}</div>
+                </div>
+                <button onclick="closePegawaiEditModal(); openTeamFormById('${escapeJs(t.idTimKerja)}')"
+                        class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-white text-xs font-bold text-slate-600 dark:text-slate-300 transition self-start sm:self-auto">
+                  Ganti Ketua Tim
+                </button>
+              </div>`;
+          }
+
+          return `
+            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-sky-500/10 text-bps-blue dark:text-sky-300 text-[10px] font-extrabold">
+                    ${escapeHtml(item.role)}
+                  </span>
+                  <span class="text-[11px] font-bold text-slate-400">Tahun ${escapeHtml(t.tahun)} &bull; Ketua: ${escapeHtml(t.ketuaTim)}</span>
+                </div>
+                <div class="text-sm font-bold text-slate-900 dark:text-white mt-1 truncate">${escapeHtml(t.timKerja)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="promptMoveEmployeeTeam('${escapeJs(t.timKerja)}', '${escapeJs(t.tahun)}')"
+                        title="Pindahkan ke Tim Kerja lain (simpan history tim lama)"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-500/10 hover:bg-bps-sky hover:text-white text-bps-blue dark:text-sky-300 text-[11px] font-bold transition">
+                  <i class="fa-solid fa-right-left text-[10px]"></i>
+                  <span>Pindah Tim</span>
+                </button>
+                <button onclick="confirmDeactivateSingleMembership('${escapeJs(t.timKerja)}', '${escapeJs(t.tahun)}', ${item.rowNumber || 0})"
+                        title="Nonaktifkan dari tim ini (data tetap tersimpan sebagai history)"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500 hover:text-white text-amber-700 dark:text-amber-300 text-[11px] font-bold transition">
+                  <i class="fa-solid fa-box-archive text-[10px]"></i>
+                  <span>Nonaktifkan</span>
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      // Render daftar History (Status = Tidak Aktif) dari sheet Anggota Tim Kerja
+      const historyList = (STATE.riwayatByNip[emp.cleanNip] || []).filter(r => !r.isActive);
+      const historyBox = document.getElementById('empHistoryTeamsList');
+
+      if (historyList.length === 0) {
+        historyBox.innerHTML = `<div class="text-xs text-slate-400 italic">Belum ada riwayat keanggotaan non-aktif.</div>`;
+      } else {
+        historyBox.innerHTML = historyList.map(h => `
+          <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <span class="font-bold text-slate-700 dark:text-slate-200">${escapeHtml(h.timKerja)}</span>
+              <span class="text-slate-400 ml-1.5">(${escapeHtml(h.tahun || '-')} &bull; ${escapeHtml(h.jabatan || 'Anggota')})</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-bold">
+                ${escapeHtml(h.status || 'Tidak Aktif')}
+              </span>
+              <button onclick="reactivateMembership(${h.rowNumber}, '${escapeJs(h.timKerja)}', '${escapeJs(h.tahun)}')"
+                      title="Aktifkan kembali"
+                      class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+                Aktifkan
+              </button>
+            </div>
+          </div>`).join('');
+      }
+
+      const modal = document.getElementById('pegawaiEditModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePegawaiEditModal() {
+      const modal = document.getElementById('pegawaiEditModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      STATE.selectedPegawaiNip = null;
+    }
+
+    async function submitEmpAddToTeam() {
+      if (!STATE.selectedPegawaiNip) return;
+      const teamId = document.getElementById('empAddTeamSelect').value;
+      const jabatan = document.getElementById('empAddRoleInput').value.trim() || 'Anggota';
+
+      if (!teamId) {
+        Swal.fire('Pilih Tim Kerja', 'Silakan pilih tim kerja aktif tujuan.', 'warning');
+        return;
+      }
+      const targetTeam = STATE.teams.find(t => t.idTimKerja === teamId);
+      if (!targetTeam) return;
+
+      const btn = document.getElementById('btnEmpAddTeam');
+      btn.disabled = true;
+      btn.textContent = '...';
+
+      try {
+        const res = await apiPost('addAnggota', {
+          nip: STATE.selectedPegawaiNip,
+          jabatan,
+          timKerja: targetTeam.timKerja,
+          tahun: targetTeam.tahun
+        });
+        if (!res.success) throw new Error(res.message);
+        await loadData(false);
+        Toast.fire({ icon: 'success', title: res.message });
+      } catch (err) {
+        Swal.fire('Gagal', err.message || String(err), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Tambah';
+      }
+    }
+
+    async function promptMoveEmployeeTeam(oldTimKerja, oldTahun) {
+      if (!STATE.selectedPegawaiNip) return;
+
+      const candidateTeams = STATE.teams.filter(t =>
+        t.isActive &&
+        t.tahun === oldTahun &&
+        t.timKerja.toLowerCase() !== oldTimKerja.toLowerCase()
+      );
+
+      if (candidateTeams.length === 0) {
+        Swal.fire('Tidak Ada Tim Tujuan', `Tidak ditemukan tim kerja aktif lain pada tahun ${oldTahun}.`, 'info');
+        return;
+      }
+
+      const inputOptions = {};
+      candidateTeams.forEach(t => {
+        inputOptions[t.idTimKerja] = `${t.timKerja} (Ketua: ${t.ketuaTim})`;
+      });
+
+      const { value: targetId } = await Swal.fire({
+        title: 'Pindah ke Tim Kerja Lain',
+        html: `<p class="text-xs text-slate-500 mb-2">Keanggotaan di <strong>${escapeHtml(oldTimKerja)}</strong> akan diubah menjadi <em>Tidak Aktif</em> (tersimpan sebagai history) dan dipindahkan ke tim baru:</p>`,
+        input: 'select',
+        inputOptions,
+        inputPlaceholder: '-- Pilih Tim Tujuan --',
+        showCancelButton: true,
+        confirmButtonText: 'Pindahkan',
+        cancelButtonText: 'Batal',
+        confirmButtonColor: '#005596'
+      });
+
+      if (!targetId) return;
+      const newTeam = STATE.teams.find(t => t.idTimKerja === targetId);
+      if (!newTeam) return;
+
+      try {
+        Swal.fire({ title: 'Memindahkan tim...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        const res = await apiPost('pindahTimAnggota', {
+          nip: STATE.selectedPegawaiNip,
+          oldTimKerja,
+          oldTahun,
+          newTimKerja: newTeam.timKerja,
+          newTahun: newTeam.tahun,
+          newJabatan: 'Anggota'
+        });
+        if (!res.success) throw new Error(res.message);
+        Swal.close();
+        await loadData(false);
+        Toast.fire({ icon: 'success', title: res.message });
+      } catch (err) {
+        Swal.fire('Gagal Memindahkan', err.message || String(err), 'error');
+      }
+    }
+
+    async function confirmDeactivateSingleMembership(timKerja, tahun, rowNumber) {
+      if (!STATE.selectedPegawaiNip) return;
+      const result = await Swal.fire({
+        title: 'Nonaktifkan dari Tim Ini?',
+        html: `<p class="text-xs leading-relaxed">Status pegawai di <strong>${escapeHtml(timKerja)} (${escapeHtml(tahun)})</strong> akan diubah menjadi <strong>Tidak Aktif</strong> tanpa menghapus baris di Google Sheet, sehingga riwayat timnya tetap terjaga.</p>`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#d97706',
+        confirmButtonText: 'Ya, Nonaktifkan',
+        cancelButtonText: 'Batal'
+      });
+
+      if (!result.isConfirmed) return;
+
+      try {
+        Swal.fire({ title: 'Menyimpan history...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        const res = await apiPost('setStatusAnggota', {
+          rowNumber,
+          nip: STATE.selectedPegawaiNip,
+          timKerja,
+          tahun,
+          statusBaru: 'Tidak Aktif'
+        });
+        if (!res.success) throw new Error(res.message);
+        Swal.close();
+        await loadData(false);
+        Toast.fire({ icon: 'success', title: res.message });
+      } catch (err) {
+        Swal.fire('Gagal', err.message || String(err), 'error');
+      }
+    }
+
+    async function reactivateMembership(rowNumber, timKerja, tahun) {
+      if (!STATE.selectedPegawaiNip) return;
+      try {
+        Swal.fire({ title: 'Mengaktifkan kembali...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        const res = await apiPost('setStatusAnggota', {
+          rowNumber,
+          nip: STATE.selectedPegawaiNip,
+          timKerja,
+          tahun,
+          statusBaru: 'Aktif'
+        });
+        if (!res.success) throw new Error(res.message);
+        Swal.close();
+        await loadData(false);
+        Toast.fire({ icon: 'success', title: res.message });
+      } catch (err) {
+        Swal.fire('Gagal', err.message || String(err), 'error');
+      }
+    }
+
+    async function confirmNonaktifkanSemuaTim() {
+      if (!STATE.selectedPegawaiNip) return;
+      const yearVal = document.getElementById('yearFilter').value;
+      const scopeLabel = yearVal === 'ALL' ? 'seluruh tahun' : `tahun ${yearVal}`;
+
+      const result = await Swal.fire({
+        title: 'Pegawai Pindah / Mutasi?',
+        html: `<p class="text-xs leading-relaxed">Seluruh keanggotaan aktif pegawai ini pada <strong>${escapeHtml(scopeLabel)}</strong> akan diubah menjadi <strong>Tidak Aktif</strong> di sheet <em>Anggota Tim Kerja</em>. History penugasan sebelumnya tetap utuh tersimpan.</p>`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#e11d48',
+        confirmButtonText: 'Ya, Nonaktifkan & Simpan History',
+        cancelButtonText: 'Batal'
+      });
+
+      if (!result.isConfirmed) return;
+
+      try {
+        Swal.fire({ title: 'Memproses...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        const res = await apiPost('nonaktifkanSemuaTimPegawai', {
+          nip: STATE.selectedPegawaiNip,
+          tahun: yearVal
+        });
+        if (!res.success) throw new Error(res.message);
+        Swal.close();
+        await loadData(false);
+        Toast.fire({ icon: 'success', title: res.message });
+      } catch (err) {
+        Swal.fire('Gagal', err.message || String(err), 'error');
+      }
     }
 
     /* -------------------------------------------------------------------
@@ -1213,7 +1754,6 @@
       document.getElementById('detailTahunBadge').textContent = `Tahun ${team.tahun || '-'}`;
       document.getElementById('detailIdBadge').textContent = `ID: ${team.idTimKerja}`;
       document.getElementById('detailNamaTim').textContent = team.timKerja;
-      document.getElementById('detailTotalPersonel').textContent = `${team.totalPersonel} Orang`;
 
       const statusEl = document.getElementById('detailStatusBadge');
       if (team.isActive) {
@@ -1221,7 +1761,7 @@
         statusEl.textContent = 'Aktif';
       } else {
         statusEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/15 text-slate-200';
-        statusEl.textContent = team.status;
+        statusEl.textContent = team.status || 'Tidak Aktif';
       }
 
       document.getElementById('detailKetuaAvatar').innerHTML =
@@ -1255,41 +1795,58 @@
         confirmDeleteTeam(team.idTimKerja);
       };
 
-      document.getElementById('addMemberBox').classList.add('hidden');
-      document.getElementById('detailCountAnggota').textContent = `${team.anggotaAktif.length} Anggota`;
+      // PENYESUAIAN: Sembunyikan daftar anggota & jumlah personel apabila Tim Kerja berstatus selain Aktif
+      const anggotaSection = document.getElementById('detailAnggotaSection');
+      const inactiveNotice = document.getElementById('detailInactiveNotice');
+      const personelFooter = document.getElementById('detailPersonelFooter');
 
-      const grid = document.getElementById('detailAnggotaGrid');
-      if (team.anggotaAktif.length === 0) {
-        grid.innerHTML = `
-          <div class="sm:col-span-2 py-9 text-center text-slate-400 dark:text-slate-500 text-xs sm:text-sm border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
-            Belum ada anggota yang terdaftar pada tim kerja ini. Klik <strong>Tambah Anggota</strong> di kanan atas.
-          </div>`;
+      if (!team.isActive) {
+        anggotaSection.classList.add('hidden');
+        personelFooter.classList.add('hidden');
+        inactiveNotice.classList.remove('hidden');
       } else {
-        grid.innerHTML = team.anggotaAktif.map(m => `
-          <div class="p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 transition flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              ${renderAvatarHtml(m.photoUrl, m.nama, 'w-12 h-12', 'text-base')}
-              <div class="min-w-0">
-                <div class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(m.nama)}</div>
-                <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">NIP: ${escapeHtml(m.nip || m.nipBps || '-')}</div>
-                <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-sky-500/10 text-bps-blue dark:text-sky-300 text-[10px] font-extrabold">
-                  ${escapeHtml(m.jabatan || 'Anggota')}
-                </span>
+        inactiveNotice.classList.add('hidden');
+        anggotaSection.classList.remove('hidden');
+        personelFooter.classList.remove('hidden');
+        document.getElementById('detailTotalPersonel').textContent = `${team.totalPersonel} Orang`;
+
+        document.getElementById('addMemberBox').classList.add('hidden');
+        document.getElementById('inputNewMemberJabatan').value = 'Anggota';
+        document.getElementById('detailCountAnggota').textContent = `${team.anggotaAktif.length} Anggota`;
+
+        const grid = document.getElementById('detailAnggotaGrid');
+        if (team.anggotaAktif.length === 0) {
+          grid.innerHTML = `
+            <div class="sm:col-span-2 py-9 text-center text-slate-400 dark:text-slate-500 text-xs sm:text-sm border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+              Belum ada anggota yang terdaftar pada tim kerja ini. Klik <strong>Tambah Anggota</strong> di kanan atas.
+            </div>`;
+        } else {
+          grid.innerHTML = team.anggotaAktif.map(m => `
+            <div class="p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 transition flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                ${renderAvatarHtml(m.photoUrl, m.nama, 'w-12 h-12', 'text-base')}
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(m.nama)}</div>
+                  <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">NIP: ${escapeHtml(m.nip || m.nipBps || '-')}</div>
+                  <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-sky-500/10 text-bps-blue dark:text-sky-300 text-[10px] font-extrabold">
+                    ${escapeHtml(m.jabatan || 'Anggota')}
+                  </span>
+                </div>
               </div>
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button onclick="promptEditMemberRole('${escapeJs(m.nip || m.nipBps)}', '${escapeJs(m.nama)}', '${escapeJs(m.jabatan)}')"
-                      title="Ubah Jabatan Anggota"
-                      class="w-8 h-8 rounded-xl text-slate-400 hover:text-amber-500 hover:bg-amber-500/10 flex items-center justify-center transition">
-                <i class="fa-solid fa-pen text-xs"></i>
-              </button>
-              <button onclick="confirmRemoveMember('${escapeJs(m.nip || m.nipBps)}', '${escapeJs(m.nama)}')"
-                      title="Keluarkan dari Tim"
-                      class="w-8 h-8 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 flex items-center justify-center transition">
-                <i class="fa-solid fa-trash-can text-xs"></i>
-              </button>
-            </div>
-          </div>`).join('');
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="promptEditMemberRole('${escapeJs(m.nip || m.nipBps)}', '${escapeJs(m.nama)}', '${escapeJs(m.jabatan)}')"
+                        title="Ubah Jabatan Anggota"
+                        class="w-8 h-8 rounded-xl text-slate-400 hover:text-amber-500 hover:bg-amber-500/10 flex items-center justify-center transition">
+                  <i class="fa-solid fa-pen text-xs"></i>
+                </button>
+                <button onclick="confirmArchiveOrDeleteMember('${escapeJs(m.nip || m.nipBps)}', '${escapeJs(m.nama)}', ${m.rowNumber || 0})"
+                        title="Nonaktifkan (Simpan History) atau Hapus"
+                        class="w-8 h-8 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 flex items-center justify-center transition">
+                  <i class="fa-solid fa-user-minus text-xs"></i>
+                </button>
+              </div>
+            </div>`).join('');
+        }
       }
 
       const modal = document.getElementById('teamDetailModal');
@@ -1305,6 +1862,7 @@
     }
 
     function toggleAddMemberBox() {
+      document.getElementById('inputNewMemberJabatan').value = 'Anggota';
       document.getElementById('addMemberBox').classList.toggle('hidden');
     }
 
@@ -1332,6 +1890,7 @@
 
         if (!res.success) throw new Error(res.message);
         document.getElementById('selectNewMemberNip').value = '';
+        document.getElementById('inputNewMemberJabatan').value = 'Anggota';
         await loadData(false);
         Toast.fire({ icon: 'success', title: res.message });
       } catch (err) {
@@ -1374,33 +1933,57 @@
       }
     }
 
-    async function confirmRemoveMember(nip, nama) {
+    /**
+     * Pilihan saat mengeluarkan anggota dari detail tim:
+     * Default disarankan "Nonaktifkan (Simpan History)", atau "Hapus Baris" jika murni salah input.
+     */
+    async function confirmArchiveOrDeleteMember(nip, nama, rowNumber) {
       if (!STATE.selectedTeam) return;
       const result = await Swal.fire({
-        title: 'Keluarkan Anggota?',
-        text: `Hapus ${nama} dari ${STATE.selectedTeam.timKerja}?`,
-        icon: 'warning',
+        title: `Kelola ${nama}`,
+        html: `<p class="text-xs leading-relaxed">Pilih <strong>Nonaktifkan</strong> bila anggota pindah tim/mutasi agar riwayatnya tetap tercatat di Sheet, atau <strong>Hapus Permanen</strong> bila salah input.</p>`,
+        icon: 'question',
         showCancelButton: true,
-        confirmButtonColor: '#e11d48',
-        confirmButtonText: 'Ya, Hapus',
+        showDenyButton: true,
+        confirmButtonColor: '#d97706',
+        denyButtonColor: '#e11d48',
+        confirmButtonText: 'Nonaktifkan (Simpan History)',
+        denyButtonText: 'Hapus Permanen',
         cancelButtonText: 'Batal'
       });
 
-      if (!result.isConfirmed) return;
-
-      try {
-        Swal.fire({ title: 'Menghapus...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-        const res = await apiPost('removeAnggota', {
-          nip,
-          timKerja: STATE.selectedTeam.timKerja,
-          tahun: STATE.selectedTeam.tahun
-        });
-        if (!res.success) throw new Error(res.message);
-        Swal.close();
-        await loadData(false);
-        Toast.fire({ icon: 'success', title: res.message });
-      } catch (err) {
-        Swal.fire('Gagal', err.message || String(err), 'error');
+      if (result.isConfirmed) {
+        try {
+          Swal.fire({ title: 'Menonaktifkan...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+          const res = await apiPost('setStatusAnggota', {
+            rowNumber,
+            nip,
+            timKerja: STATE.selectedTeam.timKerja,
+            tahun: STATE.selectedTeam.tahun,
+            statusBaru: 'Tidak Aktif'
+          });
+          if (!res.success) throw new Error(res.message);
+          Swal.close();
+          await loadData(false);
+          Toast.fire({ icon: 'success', title: res.message });
+        } catch (err) {
+          Swal.fire('Gagal', err.message || String(err), 'error');
+        }
+      } else if (result.isDenied) {
+        try {
+          Swal.fire({ title: 'Menghapus...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+          const res = await apiPost('removeAnggota', {
+            nip,
+            timKerja: STATE.selectedTeam.timKerja,
+            tahun: STATE.selectedTeam.tahun
+          });
+          if (!res.success) throw new Error(res.message);
+          Swal.close();
+          await loadData(false);
+          Toast.fire({ icon: 'success', title: res.message });
+        } catch (err) {
+          Swal.fire('Gagal', err.message || String(err), 'error');
+        }
       }
     }
 
@@ -1414,6 +1997,9 @@
 
     function openTeamFormModal(team = null) {
       document.getElementById('teamForm').reset();
+      document.getElementById('filterInitialMembersInput').value = '';
+
+      const initialMembersWrapper = document.getElementById('initialMembersWrapper');
 
       if (team) {
         document.getElementById('formModalTitle').textContent = 'Edit Tim Kerja & Dokumen SK';
@@ -1424,6 +2010,7 @@
         document.getElementById('formNamaTim').value = team.timKerja;
         document.getElementById('formKetuaNip').value = team.nip || team.nipBps || '';
         document.getElementById('formSkUrlManual').value = team.skUrl || '';
+        initialMembersWrapper.classList.add('hidden');
       } else {
         document.getElementById('formModalTitle').textContent = 'Tambah Tim Kerja Baru';
         document.getElementById('formModalIcon').className = 'fa-solid fa-plus-circle';
@@ -1432,6 +2019,8 @@
         document.getElementById('formTahun').value =
           selectedYear !== 'ALL' ? selectedYear : new Date().getFullYear();
         document.getElementById('formStatus').value = 'Aktif';
+        initialMembersWrapper.classList.remove('hidden');
+        renderInitialMemberChecklist();
       }
 
       const modal = document.getElementById('teamFormModal');
@@ -1449,6 +2038,11 @@
       e.preventDefault();
       const btn = document.getElementById('btnSaveTeam');
       const fileInput = document.getElementById('formSkFile');
+      const isEdit = Boolean(document.getElementById('formIdTimKerja').value);
+
+      const initialMemberNips = isEdit
+        ? []
+        : Array.from(document.querySelectorAll('.initial-member-cb:checked')).map(cb => cb.value);
 
       const payload = {
         idTimKerja: document.getElementById('formIdTimKerja').value,
@@ -1457,6 +2051,7 @@
         timKerja: document.getElementById('formNamaTim').value.trim(),
         nipKetua: document.getElementById('formKetuaNip').value,
         skUrlManual: document.getElementById('formSkUrlManual').value.trim(),
+        initialMemberNips,
         fileData: null
       };
 
@@ -1487,14 +2082,9 @@
       }
     }
 
-    /**
-     * FITUR DELETE TIM KERJA (DENGAN OPSI CASCADE DELETE ANGGOTA)
-     */
     async function confirmDeleteTeam(idTimKerja) {
       const team = STATE.teams.find(t => t.idTimKerja === idTimKerja);
       if (!team) return;
-
-      const memberCount = team.anggotaAktif.length;
 
       const result = await Swal.fire({
         title: 'Hapus Tim Kerja?',
@@ -1505,12 +2095,10 @@
               <div class="font-extrabold text-rose-600 dark:text-rose-400">${escapeHtml(team.timKerja)}</div>
               <div class="text-xs opacity-80 mt-0.5">Tahun ${escapeHtml(team.tahun)} &bull; Ketua: ${escapeHtml(team.ketuaTim)}</div>
             </div>
-            ${memberCount > 0 ? `
-              <label class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
-                <input id="swalCascadeMembers" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-rose-600 rounded" />
-                <span class="text-xs leading-relaxed">Hapus juga <strong>${memberCount} data anggota</strong> tim ini pada sheet <em>Anggota Tim Kerja</em> agar tidak tersisa data yatim.</span>
-              </label>
-            ` : ''}
+            <label class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
+              <input id="swalCascadeMembers" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-rose-600 rounded" />
+              <span class="text-xs leading-relaxed">Hapus juga seluruh baris personel tim ini (Ketua &amp; Anggota) pada sheet <em>Anggota Tim Kerja</em>.</span>
+            </label>
           </div>
         `,
         icon: 'warning',
@@ -1549,6 +2137,10 @@
     /* -------------------------------------------------------------------
      * UTILITIES
      * ------------------------------------------------------------------- */
+    function cleanNipJs(val) {
+      return String(val || '').replace(/[^0-9a-zA-Z]/g, '');
+    }
+
     function readFileAsBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1569,6 +2161,7 @@
       if (e.target.id === modalId) {
         if (modalId === 'teamDetailModal') closeDetailModal();
         if (modalId === 'teamFormModal') closeTeamFormModal();
+        if (modalId === 'pegawaiEditModal') closePegawaiEditModal();
       }
     }
 
